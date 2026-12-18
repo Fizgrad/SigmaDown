@@ -103,7 +103,6 @@ async function render(doc) {
   }
 }
 const editor = $('#editor');
-const paneLayout = createPaneLayout({ container: document.querySelector('main'), sidebarSplitter: $('#sidebar-splitter'), editorSplitter: $('#editor-splitter') });
 let documentState = null;
 let editing = false;
 let pendingSave = null;
@@ -111,6 +110,20 @@ let openRequest = 0;
 let renderTimer;
 let rendering = false;
 let needsRender = false;
+
+const paneLayout = createPaneLayout({
+  container: document.querySelector('main'),
+  panes: { sidebar: $('#sidebar'), editor: $('#editor-panel'), content: $('#content-pane') },
+  splitters: { sidebar: $('#sidebar-splitter'), editor: $('#editor-splitter') },
+  closeButtons: { sidebar: $('#close-sidebar'), editor: $('#close-editor'), content: $('#close-content') },
+  dock: $('#pane-dock'),
+  dockButtons: { sidebar: $('#show-sidebar'), content: $('#show-content') },
+  onExitEdit: () => {
+    editing = false;
+    updateDocumentUI();
+    $('#edit-toggle').focus({ preventScroll: true });
+  }
+});
 
 function isDirty() { return documentState && editor.value !== documentState.savedText; }
 function updateDocumentUI() {
@@ -120,7 +133,6 @@ function updateDocumentUI() {
   $('#edit-toggle').hidden = !documentState;
   $('#edit-toggle').textContent = editing ? '完成编辑' : '编辑';
   $('#edit-toggle').setAttribute('aria-pressed', String(editing));
-  $('#editor-panel').hidden = !documentState || !editing;
   $('#save').hidden = !documentState || !editing;
   $('#save').disabled = !dirty || !!pendingSave;
   $('#save').title = dirty ? '保存更改' : '没有未保存的更改';
@@ -155,8 +167,8 @@ function showDocument(doc, path, edit = false) {
   $('#welcome').hidden = true;
   article.hidden = false;
   updateDocumentUI();
-  $('.content').scrollTop = 0;
-  $('#sidebar').scrollTop = 0;
+  $('#content-scroll').scrollTop = 0;
+  $('#toc').scrollTop = 0;
   editor.scrollTop = 0;
   editor.scrollLeft = 0;
   scheduleRender(true);

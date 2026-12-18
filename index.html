@@ -1,1 +1,90 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b101a"><title>SigmaDown</title></head><body><div id="app"><header data-tauri-drag-region><div class="brand" data-tauri-drag-region><img src="/logo.svg" alt="" draggable="false" data-tauri-drag-region><span data-tauri-drag-region>Sigma<span class="brand-accent" data-tauri-drag-region>Down</span></span></div><div class="titlebar-drag" data-tauri-drag-region></div><div class="header-actions"><span id="filename">未打开文件</span><button id="new-document" title="新建文档">新建</button><button id="open">打开文件 <kbd>Ctrl O</kbd></button><button id="edit-toggle" hidden aria-pressed="false">编辑</button><button id="save" hidden>保存 <kbd>Ctrl S</kbd></button></div><div class="window-controls" role="group" aria-label="窗口控制"><button id="minimize" class="window-button" title="最小化" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><button id="maximize" class="window-button" title="最大化或还原" aria-label="最大化或还原"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button><button id="close" class="window-button window-close" title="关闭" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></header><main><aside id="sidebar"><div class="sidebar-title">文档目录</div><nav id="toc"></nav></aside><div id="sidebar-splitter" class="pane-splitter" role="separator" tabindex="0" aria-label="调整目录宽度" aria-orientation="vertical" aria-controls="sidebar" title="拖动或使用左右方向键调整目录宽度"></div><section id="editor-panel" class="editor-panel" hidden aria-label="Markdown 编辑区"><div class="editor-heading"><label for="editor">MARKDOWN</label><span>实时预览</span></div><textarea id="editor" spellcheck="false" aria-label="Markdown 源文本" placeholder="在这里输入 Markdown…"></textarea></section><div id="editor-splitter" class="pane-splitter" role="separator" tabindex="0" aria-label="调整编辑区宽度" aria-orientation="vertical" aria-controls="editor-panel" title="拖动或使用左右方向键调整编辑区宽度" hidden></div><div class="content"><section id="welcome"><div class="welcome-icon"><img src="/logo.svg" alt=""></div><p class="eyebrow">A QUIETER PLACE TO READ</p><h1>让思绪，清晰展开。</h1><p>为 Markdown 而生的轻量阅读空间。<br>代码、公式与图表，都能自然呈现。</p><button id="welcome-open" class="primary">打开 Markdown 文件 <span>↗</span></button><button id="welcome-new" class="welcome-new">新建文档</button><p class="hint">支持 .md · .markdown · .txt</p></section><article id="document" class="markdown-body" hidden></article><div id="status" role="status"></div></div></main><div class="resize-handle resize-n" data-resize="North"></div><div class="resize-handle resize-s" data-resize="South"></div><div class="resize-handle resize-e" data-resize="East"></div><div class="resize-handle resize-w" data-resize="West"></div><div class="resize-handle resize-ne" data-resize="NorthEast"></div><div class="resize-handle resize-nw" data-resize="NorthWest"></div><div class="resize-handle resize-se" data-resize="SouthEast"></div><div class="resize-handle resize-sw" data-resize="SouthWest"></div></div><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b101a">
+  <title>SigmaDown</title>
+</head>
+<body>
+  <div id="app">
+    <header data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <img src="/logo.svg" alt="" draggable="false" data-tauri-drag-region>
+        <span data-tauri-drag-region>Sigma<span class="brand-accent" data-tauri-drag-region>Down</span></span>
+      </div>
+      <div class="titlebar-drag" data-tauri-drag-region></div>
+      <div class="header-actions">
+        <span id="filename">未打开文件</span>
+        <button id="new-document" title="新建文档">新建</button>
+        <button id="open">打开文件 <kbd>Ctrl O</kbd></button>
+        <button id="edit-toggle" hidden aria-pressed="false">编辑</button>
+        <button id="save" hidden>保存 <kbd>Ctrl S</kbd></button>
+      </div>
+      <div class="window-controls" role="group" aria-label="窗口控制">
+        <button id="minimize" class="window-button" title="最小化" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+        <button id="maximize" class="window-button" title="最大化或还原" aria-label="最大化或还原"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button>
+        <button id="close" class="window-button window-close" title="关闭" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <aside id="sidebar" aria-label="文档目录">
+        <div class="sidebar-head">
+          <div class="sidebar-title">文档目录</div>
+          <button id="close-sidebar" class="pane-close" type="button" title="关闭目录" aria-label="关闭目录"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg></button>
+        </div>
+        <nav id="toc"></nav>
+      </aside>
+      <div id="sidebar-splitter" class="pane-splitter" role="separator" tabindex="0" aria-label="调整目录宽度" aria-orientation="vertical" aria-controls="sidebar" title="拖动或使用左右方向键调整目录宽度"></div>
+
+      <section id="editor-panel" class="editor-panel" hidden aria-label="Markdown 编辑区">
+        <div class="editor-heading">
+          <label for="editor">MARKDOWN</label>
+          <div class="editor-heading-actions">
+            <span>实时预览</span>
+            <button id="close-editor" class="pane-close" type="button" title="关闭编辑区" aria-label="关闭编辑区"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg></button>
+          </div>
+        </div>
+        <textarea id="editor" spellcheck="false" aria-label="Markdown 源文本" placeholder="在这里输入 Markdown…"></textarea>
+      </section>
+      <div id="editor-splitter" class="pane-splitter" role="separator" tabindex="0" aria-label="调整编辑区宽度" aria-orientation="vertical" aria-controls="editor-panel" title="拖动或使用左右方向键调整编辑区宽度" hidden></div>
+
+      <div class="content" id="content-pane" aria-label="预览区">
+        <div class="content-toolbar">
+          <button id="close-content" class="pane-close" type="button" title="关闭预览" aria-label="关闭预览"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg></button>
+        </div>
+        <div class="content-scroll" id="content-scroll">
+          <section id="welcome">
+            <div class="welcome-icon"><img src="/logo.svg" alt=""></div>
+            <p class="eyebrow">A QUIETER PLACE TO READ</p>
+            <h1>让思绪，清晰展开。</h1>
+            <p>为 Markdown 而生的轻量阅读空间。<br>代码、公式与图表，都能自然呈现。</p>
+            <button id="welcome-open" class="primary">打开 Markdown 文件 <span>↗</span></button>
+            <button id="welcome-new" class="welcome-new">新建文档</button>
+            <p class="hint">支持 .md · .markdown · .txt</p>
+          </section>
+          <article id="document" class="markdown-body" hidden></article>
+        </div>
+      </div>
+
+      <div id="pane-dock" class="pane-dock" role="toolbar" aria-label="显示已收起的面板" hidden>
+        <button id="show-sidebar" class="dock-chip" type="button" title="显示目录" aria-label="显示目录"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2.4"/><path d="M6 3.4v9.2"/></svg><span>显示目录</span></button>
+        <button id="show-content" class="dock-chip" type="button" title="显示预览" aria-label="显示预览"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2.4"/><path d="M4.8 6.2h6.4M4.8 8.5h6.4M4.8 10.8h3.8"/></svg><span>显示预览</span></button>
+      </div>
+    </main>
+
+    <div id="status" role="status"></div>
+
+    <div class="resize-handle resize-n" data-resize="North"></div>
+    <div class="resize-handle resize-s" data-resize="South"></div>
+    <div class="resize-handle resize-e" data-resize="East"></div>
+    <div class="resize-handle resize-w" data-resize="West"></div>
+    <div class="resize-handle resize-ne" data-resize="NorthEast"></div>
+    <div class="resize-handle resize-nw" data-resize="NorthWest"></div>
+    <div class="resize-handle resize-se" data-resize="SouthEast"></div>
+    <div class="resize-handle resize-sw" data-resize="SouthWest"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
